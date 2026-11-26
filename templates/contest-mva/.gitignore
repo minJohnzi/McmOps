@@ -1,0 +1,13 @@
+# Python & LaTeX artifacts
+__pycache__/
+*.py[cod]
+.venv/
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.synctex.gz
+.DS_Store
+Thumbs.db

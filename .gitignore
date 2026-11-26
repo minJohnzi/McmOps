@@ -1,0 +1,30 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Obsidian local state (keep vault content & templates, ignore transient UI state)
+vault/.obsidian/workspace.json
+vault/.obsidian/workspace-mobile.json
+vault/.trash/
+
+# Temporary extracted assets during PDF inspection
+distill/.tmp/
+*.log
+
+# Ignore large copyrighted competition PDFs inside distill/raw/
+distill/raw/*.pdf
+distill/raw/**/*.pdf
