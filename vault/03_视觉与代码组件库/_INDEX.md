@@ -50,6 +50,6 @@ tags: [index, asset/visual, asset/code]
 | `snippets/solvers/coupled_reservoir_dispatch_lp_and_tradeoff.py` | `solvers` | 严格 SI 制串联水库状态冻结逐期 LP + 不可行保底柔性 Tradeoff 求解器 | `numpy`, `scipy` | `[x]` | [[90_蒸馏档案/collisions/2022_MCM_B_collision\|22B对撞]] |
 | `snippets/solvers/hybrid_ahp_ewm_theil_and_cournot.py` | `solvers` | AHP($CR<0.1$) + 截面 EWM + 人口加权可分解泰尔（Pigou-Dalton 自检）+ 配额 Cournot 扩散 | `numpy`, `scipy` | `[x]` | [[90_蒸馏档案/collisions/2022_ICM_F_collision\|22F对撞]] |
 | `snippets/plotting/potential_field_and_cliff_tradeoff.py` | `plotting` | 正定空间势场辐射环热力图 + 凸分段累进惩罚剪刀差对比图（输出 PNG/PDF） | `numpy`, `matplotlib` | `[x]` | [[90_蒸馏档案/collisions/2026_ICM_D_collision\|26D对撞]] |
-| `snippets/plotting/spatiotemporal_heatmap_and_dumbbell_sensitivity.py` | `plotting` | 365×16 沙漏时空控制热力矩阵 + 双目标分化哑铃与 $|\rho|$ 排序柱状组合图 | `numpy`, `matplotlib` | `[x]` | [[90_蒸馏档案/collisions/2026_ICM_E_collision\|26E对撞]] |
+| `snippets/plotting/spatiotemporal_heatmap_and_dumbbell_sensitivity.py` | `plotting` | 365×16 沙漏时空控制热力矩阵 + 双目标分化哑铃与 $\lvert\rho\rvert$ 排序柱状组合图 | `numpy`, `matplotlib` | `[x]` | [[90_蒸馏档案/collisions/2026_ICM_E_collision\|26E对撞]] |
 | `snippets/solvers/spatial_bipartite_matching_and_cliff_gate.py` | `solvers` | 正定势场→联合概率二分图最优排期 + Softplus 泊松停工 + 累进止损/断崖门限 | `numpy`, `scipy` | `[x]` | [[90_蒸馏档案/collisions/2026_ICM_D_collision\|26D对撞]] |
 | `snippets/solvers/implicit_2r2c_thermal_and_nsga_shading.py` | `solvers` | 严格能量守恒（$\sum\lambda=1$）Crank-Nicolson 隐式 2R2C 热网 + 背面钳位投影 + `Cohen's d` | `numpy` | `[x]` | [[90_蒸馏档案/collisions/2026_ICM_E_collision\|26E对撞]] |

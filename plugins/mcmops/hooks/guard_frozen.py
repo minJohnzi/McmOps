@@ -80,7 +80,14 @@ def main() -> int:
 
         args = _extract_args(payload)
         raw_path = next(
-            (str(args[k]) for k in ("Path", "path", "TargetFile", "target_file", "file_path", "AbsolutePath") if args.get(k)),
+            (
+                str(args[k])
+                for k in (
+                    "Path", "path", "filePath", "TargetFile", "targetFile",
+                    "target_file", "file_path", "AbsolutePath", "absolutePath",
+                )
+                if args.get(k)
+            ),
             "",
         )
         if not raw_path:
@@ -105,25 +112,28 @@ def main() -> int:
         if qid in _frozen_tasks(contest_root / "LOCK.md"):
             msg = (
                 f"McmOps 护栏拦截：{qid.upper()} 在 LOCK.md 中已冻结 [FROZEN]，"
-                f"直接修改 {rel} 会破坏论文图数一致！若确需修改请手动放行或先解冻。"
+                f"禁止直接修改 {rel}！请先汇报用户并用 `mcmops.py lock {qid} --state ACTIVE` 解冻后再改。"
             )
-            print(json.dumps({"decision": "force_ask", "reason": msg}, ensure_ascii=True))
+            print(json.dumps({"decision": "deny", "reason": msg}, ensure_ascii=True))
             return 0
 
         if rel.lower().endswith(".py"):
             text_blob = "\n".join(
                 str(args[k])
-                for k in ("Content", "Replacement", "ReplacementContent", "CodeContent", "content", "new_string")
+                for k in (
+                    "Content", "Replacement", "ReplacementContent", "replacementContent",
+                    "CodeContent", "codeContent", "content", "new_string", "newString", "replacement",
+                )
                 if isinstance(args.get(k), str)
             )
             for mm in re.finditer(r"(?m)^\s*(?:from|import)\s+(?:src\.)?q(\d+)\b", text_blob, re.I):
                 other_num = int(mm.group(1))
                 if other_num != cur_num:
                     msg = (
-                        f"McmOps 护栏拦截：检测到 {rel} 跨问导入 q{other_num}！"
+                        f"McmOps 护栏拦截：禁止 {rel} 跨问导入 q{other_num}！"
                         f"违反分问沙盒铁律，请改用 results/q{other_num}/handoff_q{other_num}_to_{qid}.csv。"
                     )
-                    print(json.dumps({"decision": "force_ask", "reason": msg}, ensure_ascii=True))
+                    print(json.dumps({"decision": "deny", "reason": msg}, ensure_ascii=True))
                     return 0
 
         print('{"decision": "allow"}')

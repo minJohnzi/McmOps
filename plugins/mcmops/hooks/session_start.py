@@ -31,7 +31,7 @@ def _find_contest_root(payload: dict[str, Any]) -> Path | None:
     return None
 
 
-def _summarize(contest_dir: Path) -> tuple[str, str]:
+def _summarize(contest_dir: Path) -> str:
     text = (contest_dir / "LOCK.md").read_text(encoding="utf-8", errors="replace")
     m_name = re.search(r"#\s*竞赛决策状态锁\s*\(LOCK\.md\s*·\s*([^)]+)\)", text)
     name = m_name.group(1).strip() if m_name else contest_dir.name
@@ -70,15 +70,13 @@ def _summarize(contest_dir: Path) -> tuple[str, str]:
             if item and "暂无" not in item:
                 rejected.append(item)
 
-    banner_parts = [f"{q}:{s}" for q, s, _, _ in tasks]
-    user_md = f"**McmOps 战情** `{name}` ({mode}) | " + " · ".join(banner_parts) + f" | 已驳回 {len(rejected)} 项"
     sys_lines = [
         f"[McmOps SessionBrief] Contest: {name} ({mode}) at {contest_dir}",
         *[f"- {q}: [{s}] deadline={dl} ({extra})" for q, s, dl, extra in tasks],
         f"- Rejected entries ({len(rejected)}): " + (" ; ".join(rejected[:5]) if rejected else "none"),
         "- Rule reminder: Do NOT modify [FROZEN] src/qX/ files, never cross-import src/qX/, and never re-propose [REJECTED] ideas.",
     ]
-    return "\n".join(sys_lines), user_md
+    return "\n".join(sys_lines)
 
 
 def main() -> int:
@@ -89,13 +87,12 @@ def main() -> int:
         if contest_dir is None:
             print("{}")
             return 0
-        sys_msg, user_md = _summarize(contest_dir)
+        sys_msg = _summarize(contest_dir)
         out = {
             "injectSteps": [
                 {
                     "systemMessage": {
                         "systemMessage": sys_msg,
-                        "metadata": {"user_markdown": user_md},
                     }
                 }
             ]
