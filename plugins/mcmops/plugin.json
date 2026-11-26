@@ -1,0 +1,16 @@
+{
+  "name": "mcmops",
+  "displayName": "McmOps 竞赛指挥官",
+  "version": "1.0.0",
+  "description": "Natural-language commander for mathematical modeling contests (MCM/ICM & CUMCM): initializes isolated MVA contest workspaces, queries the distilled vault/01-05 knowledge base, manages LOCK.md, injects live contest status at SessionStart, and enforces [FROZEN] / sandbox write guards.",
+  "author": {
+    "name": "McmOps"
+  },
+  "keywords": [
+    "mathematical-modeling",
+    "mcm",
+    "cumcm",
+    "mcmops",
+    "workflow"
+  ]
+}

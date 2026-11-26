@@ -55,14 +55,15 @@ distill/raw/ 原题 + 顶奖 PDF
   | **ICM F**（政策博弈） | 综合评价与权重对齐、不平等分解、产业均衡博弈 | 3 | Batch 02 (`2022_ICM_F`) 已入库 |
   | **CUMCM（国赛预留）** | 高约束工业工程排程 + 复杂物理装配/控制 | 6（2 题 × 3） | Batch 04 **锁定留给国赛 CUMCM**，**总盘封顶 24 篇** |
 
-### 2.2 Layer 2：在线战时极简运行态（MVA · 已落地 `templates/contest-mva/`）
+### 2.2 Layer 2：在线战时极简运行态（MVA + 本地指挥官插件）
 
-战时放弃重型多文件控制面，通过 `scripts/init_contest.py` 在**独立外部目录**一键拉起 4 层极简工程（严禁写死在 `e:\McmOps` 根目录内以免与蒸馏铁律冲突）：
+战时放弃重型多文件控制面，通过统一零依赖 CLI `scripts/mcmops.py`（`init_contest.py` 为兼容入口）在**独立外部目录**一键拉起 4 层极简工程，并由可选开关的本地 Antigravity 插件 `plugins/mcmops/` 提供**自然语言指挥、新窗自动战情注入与 `[FROZEN]` 机械写护栏**：
 
 1. **`AGENTS.md`（≤ 32 行）**：保留 `LOCK.md` 自动维护、分问隔离与 Append-Only、`P0/P1/P2` 四维熔断，并从 18 篇实战踩坑中提纯增补**“量化工程硬防线”**（`results/qX/metrics.json` 图数唯一真相、SI 量纲一致性、守恒断言与防泄露检查）及 **2h 后按需只读查阅 `e:\McmOps\vault`** 的边界。
-2. **`LOCK.md`（由 `init_contest.py` 按 `--tasks N` 动态生成）**：自由拓扑任务依赖、`[OPEN]/[FROZEN]/[REJECTED]` 状态锁与分赛制止损闹钟，由 Agent 全权自动维护（零维护税）。
-3. **`src/q1..qN/`**：按实际题数动态生成（默认 4 问），物理隔离严禁跨问 `import`，支持 Mock Handoff 提前解阻。
+2. **`LOCK.md`（由 `mcmops.py init` 按 `--tasks N` 动态生成）**：自由拓扑任务依赖、`[OPEN]/[FROZEN]/[REJECTED]` 状态锁与分赛制止损闹钟，由 Agent 通过 `mcmops.py lock/reject` 自动维护（零维护税）。
+3. **`src/q1..qN/` + 零税工具**：按实际题数动态生成（默认 4 问），物理隔离严禁跨问 `import`，支持 Mock Handoff 提前解阻；随模板带入 `src/plot_style.py`（Okabe-Ito 配色 + 300-DPI PNG/PDF 双出）与 `src/check_contest.py`（AST 跨问扫描、`metrics.json` 与 LaTeX 缺图机检）。
 4. **`results/q1..qN/` & `paper/`**：统一导出 300-DPI PNG/PDF、`metrics.json` 与 `handoff_qX_to_qY.csv`（天然兼容 LaTeX `paper/main.tex` 与 Word 排版）。
+5. **本地插件 `plugins/mcmops/`（可一键开关）**：包含单一渐进披露总控 Skill `mcm-commander`（含审稿/润色两个子清单），以及仅对含 `LOCK.md` 竞赛目录生效的 2 个轻量 Hook（`SessionStart` 自动播报战情 + `PreToolUse` 拦截 `[FROZEN]` 修改与跨问 `import`）。
 
 ### 2.3 实战协同与能力档位路由（与具体模型版本号解耦）
 
@@ -88,4 +89,5 @@ distill/raw/ 原题 + 顶奖 PDF
 | 写死 `q1..q3` 三问单链 | 改为动态 `--tasks N` | 美赛常为 4–5 问（如 2026 D/E）且存在并行分支依赖 | `init_contest.py` 支持 1–8 问动态目录与 `LOCK.md` 自由依赖 |
 | 战时模板写死具体模型版本号 | 解耦为能力档位 | 模型名称与配额策略迭代快，硬编码极易过时 | `RUNBOOK.md` 采用长上下文/高吞吐编码/对抗审稿等能力档位 |
 | 战时 `AGENTS.md` 缺量化一致性检查 | 精炼增补 1 条硬防线 | 18 篇 O 奖实战暴露百倍量纲错、漏热与图文数值矛盾（如 `Z=189.6` vs 图 `10–90`） | 强制输出 `metrics.json` 供绘图/正文直读 + SI/守恒断言 |
-| 手工建目录 + 强制单一 LaTeX | 脚本化 + 双排版兼容 | 深夜手工建易混入蒸馏规则，且国赛部分队伍习惯 Word | `<120` 行 `init_contest.py` 一键外置初始化，兼供 PNG/PDF 与 LaTeX/Word |
+| 手工建目录 + 强制单一 LaTeX | 脚本化 + 双排版兼容 | 深夜手工建易混入蒸馏规则，且国赛部分队伍习惯 Word | `mcmops.py init` 一键外置初始化，兼供 PNG/PDF 与 LaTeX/Word |
+| 战时控制缺统一调度与硬护栏 | 本地可开关 Plugin | 纯软约束仍可能误改 `[FROZEN]` 代码，新窗缺上下文且靠 AI 盲翻 `vault/` 慢 | 落地 `plugins/mcmops/`（零依赖 `mcmops.py` CLI + `mcm-commander` 懒加载 Skill + `LOCK.md` 触发 `SessionStart`/`PreToolUse` Hook），拒绝常驻 MCP 进程运维风险 |

@@ -1,0 +1,25 @@
+{
+  "mcmops-session-brief": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python hooks/session_start.py",
+        "timeout": 5
+      }
+    ]
+  },
+  "mcmops-frozen-guard": {
+    "PreToolUse": [
+      {
+        "matcher": ".*(write|edit|replace).*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python hooks/guard_frozen.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

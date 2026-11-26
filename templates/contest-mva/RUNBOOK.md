@@ -16,6 +16,7 @@
 
 - **窗口物理隔离**：一问一窗（`Q1`、`Q2`、`Q3`... 仅读自身源码与上游 `handoff_*.csv`）+ 一个全局窗（`Global` 专管 `LOCK.md`、跨问敏感性与终审）。
 - **半步错峰协同**：建模+编程组推进 `Q1 [FROZEN] -> Q2 [ACTIVE]` 时，论文手立即接管已冻结 `results/q1/` 图表与 `metrics.json` 撰文（兼容 LaTeX `paper/main.tex` 与 Word），彻底消灭前期空转与后期通宵赶稿。
+- **内置零维护税工具**：所有绘图脚本统一导入 `src/plot_style.py`（Okabe-Ito 配色 + `save_fig` 一键双出 300-DPI PNG/PDF）；冻结或审稿前跑一遍 `python src/check_contest.py` 机检跨问导入、`metrics.json` 与 LaTeX 缺图。
 
 ---
 
