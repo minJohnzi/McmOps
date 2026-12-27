@@ -57,15 +57,16 @@ def _extract_args(payload: dict[str, Any]) -> dict[str, Any]:
     return args if isinstance(args, dict) else {}
 
 
-def _resolve_target(raw_path: str, cwd_str: str, contest_root: Path) -> Path:
+def _resolve_target(raw_path: str, cwd_str: str, contest_root: Path | None) -> Path:
     p = Path(raw_path)
     if p.is_absolute():
         return p.resolve()
-    base = Path(cwd_str).resolve() if cwd_str else contest_root
+    base = Path(cwd_str).resolve() if cwd_str else (contest_root or Path.cwd())
     return (base / p).resolve()
 
 
 def main() -> int:
+    contest_root = None
     try:
         raw = sys.stdin.read()
         payload = json.loads(raw) if raw.strip() else {}
@@ -74,10 +75,6 @@ def main() -> int:
             return 0
 
         contest_root = _find_contest_root(payload)
-        if contest_root is None:
-            print('{"decision": "allow"}')
-            return 0
-
         args = _extract_args(payload)
         raw_path = next(
             (
@@ -95,6 +92,11 @@ def main() -> int:
             return 0
 
         target = _resolve_target(raw_path, str(payload.get("cwd", "")), contest_root)
+        if contest_root is None or not target.is_relative_to(contest_root):
+            contest_root = _find_contest_root({"cwd": str(target.parent)})
+            if contest_root is None:
+                print('{"decision": "allow"}')
+                return 0
         try:
             rel = target.relative_to(contest_root).as_posix()
         except ValueError:
@@ -126,7 +128,7 @@ def main() -> int:
                 )
                 if isinstance(args.get(k), str)
             )
-            for mm in re.finditer(r"(?m)^\s*(?:from|import)\s+(?:src\.)?q(\d+)\b", text_blob, re.I):
+            for mm in re.finditer(r"(?m)^\s*(?:(?:from|import)\s+(?:src\.)?|from\s+src\s+import\s+)q(\d+)\b", text_blob, re.I):
                 other_num = int(mm.group(1))
                 if other_num != cur_num:
                     msg = (
@@ -138,7 +140,10 @@ def main() -> int:
 
         print('{"decision": "allow"}')
     except Exception:
-        print('{"decision": "allow"}')
+        if contest_root is not None:
+            print('{"decision":"deny","reason":"Cannot verify contest write. Check LOCK.md and target path."}')
+        else:
+            print('{"decision": "allow"}')
     return 0
 
 

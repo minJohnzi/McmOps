@@ -10,6 +10,8 @@ from pathlib import Path
 def write_mock_q1_handoff(out_dir: Path) -> None:
     """Emit schema-exact mock handoff CSV and structured metrics.json for Task 2 development."""
     out_dir.mkdir(parents=True, exist_ok=True)
+    if any((out_dir / name).exists() for name in ("metrics.json", "handoff_q1_to_q2.csv")):
+        raise SystemExit("Mock cancelled: Q1 outputs already exist.")
     rows = [("node_id", "baseline_score", "capacity_limit"), ("N1", 0.84, 120.0), ("N2", 0.67, 95.0)]
     with (out_dir / "handoff_q1_to_q2.csv").open("w", newline="", encoding="utf-8") as f:
         csv.writer(f).writerows(rows)

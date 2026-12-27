@@ -65,6 +65,8 @@ distill/raw/ 原题 + 顶奖 PDF
 4. **`results/q1..qN/` & `paper/`**：统一导出 300-DPI PNG/PDF、`metrics.json` 与 `handoff_qX_to_qY.csv`（天然兼容 LaTeX `paper/main.tex` 与 Word 排版）。
 5. **本地插件 `plugins/mcmops/`（可一键开关）**：包含单一渐进披露总控 Skill `mcm-commander`（含审稿/润色两个子清单），以及仅对含 `LOCK.md` 竞赛目录生效的 2 个轻量 Hook（`SessionStart` 自动播报战情 + `PreToolUse` 拦截 `[FROZEN]` 修改与跨问 `import`）。
 
+6. **调用与接续**：`WORKFLOW.md` 规定调用顺序，`OUTLINE.md` 承载本题的分析、验收和接续位置。初始化按问生成骨架，独立破题结束后由全局会话结合题目填充。`status` 并列展示总纲摘要与真实状态。总纲不维护第二套冻结状态，冲突时核对 `LOCK.md` 和结果文件。
+
 ### 2.3 实战协同与能力档位路由（与具体模型版本号解耦）
 
 - **半步错峰**：建模 + 编程串联攻克 `q1..qN`；论文手滞后半步接手已冻结的 `results/qX/` 撰写结果与敏感性分析。

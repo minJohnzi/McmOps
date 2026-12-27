@@ -60,7 +60,10 @@ def _summarize(contest_dir: Path) -> str:
                 if mpath.is_file():
                     try:
                         mdata = json.loads(mpath.read_text(encoding="utf-8"))
-                        m_tag = "mock" if isinstance(mdata, dict) and mdata.get("is_mock") else "metrics-ok"
+                        if not isinstance(mdata, dict) or str(mdata.get("task", "")).strip().lower() != qid:
+                            m_tag = "task-mismatch"
+                        else:
+                            m_tag = "mock" if mdata.get("is_mock") else "metrics-present"
                     except Exception:
                         m_tag = "metrics-bad"
                 figs = len([p for p in res_dir.iterdir() if p.suffix.lower() in {".png", ".pdf"}]) if res_dir.is_dir() else 0
@@ -72,6 +75,9 @@ def _summarize(contest_dir: Path) -> str:
 
     sys_lines = [
         f"[McmOps SessionBrief] Contest: {name} ({mode}) at {contest_dir}",
+        ("- Read WORKFLOW.md and OUTLINE.md before resuming. Run status to check stale reviews."
+         if all((contest_dir / p).is_file() for p in ("WORKFLOW.md", "OUTLINE.md"))
+         else "- For analysis or continuation, add missing guides with mcmops.py outline --init. Do not reinitialize."),
         *[f"- {q}: [{s}] deadline={dl} ({extra})" for q, s, dl, extra in tasks],
         f"- Rejected entries ({len(rejected)}): " + (" ; ".join(rejected[:5]) if rejected else "none"),
         "- Rule reminder: Do NOT modify [FROZEN] src/qX/ files, never cross-import src/qX/, and never re-propose [REJECTED] ideas.",

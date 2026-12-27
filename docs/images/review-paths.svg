@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360" role="img" aria-labelledby="title desc" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, WenQuanYi Micro Hei, sans-serif">
+  <title id="title">改稿后从哪里开始核对</title>
+  <desc id="desc">只改文字时复读正文，影响结论时检查依赖并重算。两种情况都要核对引用并更新记录。</desc>
+  <rect x="1" y="1" width="998" height="358" rx="18" fill="#F6F9F8" stroke="#D7E3E2" stroke-width="1.5"/>
+  <text x="30" y="41" text-anchor="start" font-size="18" fill="#006F66" font-weight="700">03</text>
+  <path d="M68 25v18" stroke="#BBCECF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="86" y="41" text-anchor="start" font-size="23" fill="#142F42" font-weight="700">改稿后，从哪里重新核对？</text>
+  <rect x="28" y="76" width="202" height="108" rx="12" fill="#E2F3EF" stroke="none" stroke-width="1.5"/>
+  <text x="129" y="121" text-anchor="middle" font-size="22" fill="#006F66" font-weight="700">只改了表述</text>
+  <text x="129" y="155" text-anchor="middle" font-size="19" fill="#405C6B">计算结果不变</text>
+  <rect x="28" y="214" width="202" height="108" rx="12" fill="#FBEADF" stroke="none" stroke-width="1.5"/>
+  <text x="129" y="259" text-anchor="middle" font-size="22" fill="#A4431E" font-weight="700">影响了结论</text>
+  <text x="129" y="293" text-anchor="middle" font-size="19" fill="#405C6B">输入或方法有变</text>
+  <path d="M237 130H277" stroke="#006F66" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M269 124l8 6 -8 6" stroke="#006F66" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M237 268H277" stroke="#A4431E" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M269 262l8 6 -8 6" stroke="#A4431E" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="286" y="76" width="385" height="108" rx="12" fill="#FFFFFF" stroke="#BBCECF" stroke-width="1.5"/>
+  <text x="478" y="121" text-anchor="middle" font-size="23" fill="#142F42" font-weight="700">保留计算结果</text>
+  <text x="478" y="155" text-anchor="middle" font-size="19" fill="#405C6B">重读改动段落，核对上下文</text>
+  <rect x="286" y="214" width="385" height="108" rx="12" fill="#FFFFFF" stroke="#BBCECF" stroke-width="1.5"/>
+  <text x="478" y="259" text-anchor="middle" font-size="22" fill="#142F42" font-weight="700">查依赖，重算受影响的任务</text>
+  <text x="478" y="293" text-anchor="middle" font-size="19" fill="#405C6B">更新图表和交接文件，重新验证</text>
+  <path d="M671 130H707Q717 130 717 140V199" stroke="#006F66" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M671 268H707Q717 268 717 258V199" stroke="#A4431E" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M717 199H757" stroke="#142F42" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M749 193l8 6 -8 6" stroke="#142F42" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="766" y="102" width="205" height="194" rx="12" fill="#142F42" stroke="none" stroke-width="1.5"/>
+  <text x="868" y="155" text-anchor="middle" font-size="25" fill="#FFFFFF" font-weight="700">重新核对</text>
+  <path d="M818 176H918" stroke="#7195A3" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="868" y="211" text-anchor="middle" font-size="20" fill="#FFFFFF">检查主稿与引用</text>
+  <text x="868" y="246" text-anchor="middle" font-size="20" fill="#FFFFFF">更新复核记录</text>
+</svg>

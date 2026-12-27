@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="330" viewBox="0 0 1000 330" role="img" aria-labelledby="title desc" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, WenQuanYi Micro Hei, sans-serif">
+  <title id="title">从读题到交卷</title>
+  <desc id="desc">先列总纲，每问求解和验证后成文、核对。若有其他任务，回到求解。全部完成后再终审。</desc>
+  <rect x="1" y="1" width="998" height="328" rx="18" fill="#F6F9F8" stroke="#D7E3E2" stroke-width="1.5"/>
+  <text x="30" y="41" text-anchor="start" font-size="18" fill="#006F66" font-weight="700">01</text>
+  <path d="M68 25v18" stroke="#BBCECF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="86" y="41" text-anchor="start" font-size="23" fill="#142F42" font-weight="700">比赛工作流</text>
+  <text x="966" y="41" text-anchor="end" font-size="19" fill="#405C6B">每完成一问，就写一节</text>
+  <rect x="259" y="68" width="483" height="239" rx="16" fill="#E2F3EF" stroke="none" stroke-width="1.5"/>
+  <rect x="28" y="82" width="196" height="166" rx="12" fill="#FFFFFF" stroke="#BBCECF" stroke-width="1.5"/>
+  <g transform="translate(106 98)" fill="none" stroke="#142F42" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 4H32Q35 4 35 7V37H6ZM13 1V8M27 1V8M12 16L14 18L18 13M23 16H29M12 27L14 29L18 24M23 27H29"/>
+  </g>
+  <text x="126" y="172" text-anchor="middle" font-size="24" fill="#142F42" font-weight="700">读题与拆解</text>
+  <text x="126" y="204" text-anchor="middle" font-size="19" fill="#405C6B">列出交付要求</text>
+  <text x="126" y="230" text-anchor="middle" font-size="19" fill="#405C6B">安排任务顺序</text>
+  <rect x="278" y="82" width="196" height="166" rx="12" fill="#FFFFFF" stroke="#A2CFC5" stroke-width="1.5"/>
+  <g transform="translate(356 98)" fill="none" stroke="#006F66" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 3V36H38M10 29V23M21 29V18M32 29V13M9 15L19 8L25 11L37 1"/>
+  </g>
+  <text x="376" y="172" text-anchor="middle" font-size="24" fill="#006F66" font-weight="700">求解与验证</text>
+  <text x="376" y="204" text-anchor="middle" font-size="19" fill="#405C6B">计算并检查结果</text>
+  <text x="376" y="230" text-anchor="middle" font-size="19" fill="#405C6B">确认后冻结</text>
+  <rect x="526" y="82" width="196" height="166" rx="12" fill="#FFFFFF" stroke="#A2CFC5" stroke-width="1.5"/>
+  <g transform="translate(604 98)" fill="none" stroke="#006F66" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 4H5V37H34V23M12 13H18M12 21H15M19 29L21 22L36 7L41 12L26 27ZM32 11L37 16"/>
+  </g>
+  <text x="624" y="172" text-anchor="middle" font-size="24" fill="#006F66" font-weight="700">成文与复核</text>
+  <text x="624" y="204" text-anchor="middle" font-size="19" fill="#405C6B">写入本问正文</text>
+  <text x="624" y="230" text-anchor="middle" font-size="19" fill="#405C6B">核对图表和数字</text>
+  <rect x="776" y="82" width="196" height="166" rx="12" fill="#FFFFFF" stroke="#BBCECF" stroke-width="1.5"/>
+  <g transform="translate(854 98)" fill="none" stroke="#142F42" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 23V36H37V23M20 28V2M10 12L20 2L30 12"/>
+  </g>
+  <text x="874" y="172" text-anchor="middle" font-size="24" fill="#142F42" font-weight="700">终审与交卷</text>
+  <text x="874" y="204" text-anchor="middle" font-size="19" fill="#405C6B">逐项核查终稿</text>
+  <text x="874" y="230" text-anchor="middle" font-size="19" fill="#405C6B">提交并确认回执</text>
+  <path d="M231 164H270" stroke="#006F66" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M262 158l8 6 -8 6" stroke="#006F66" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M481 164H518" stroke="#006F66" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M510 158l8 6 -8 6" stroke="#006F66" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M729 164H768" stroke="#006F66" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M760 158l8 6 -8 6" stroke="#006F66" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M624 249V278Q624 286 616 286H384Q376 286 376 278V256" stroke="#006F66" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M369 264L376 256L383 264" stroke="#006F66" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="426" y="265" width="148" height="35" rx="12" fill="#E2F3EF" stroke="none" stroke-width="1.5"/>
+  <text x="500" y="291" text-anchor="middle" font-size="19" fill="#006F66" font-weight="700">还有下一问</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="374" viewBox="0 0 1000 374" role="img" aria-labelledby="title desc" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, WenQuanYi Micro Hei, sans-serif">
+  <title id="title">把原题要求拆成可执行的任务</title>
+  <desc id="desc">每条要求分开检查已有输入、预期交付和验收条件，汇总成可分工、可交接的任务。</desc>
+  <rect x="1" y="1" width="998" height="372" rx="18" fill="#F6F9F8" stroke="#D7E3E2" stroke-width="1.5"/>
+  <text x="30" y="41" text-anchor="start" font-size="18" fill="#006F66" font-weight="700">02</text>
+  <path d="M68 25v18" stroke="#BBCECF" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="86" y="41" text-anchor="start" font-size="23" fill="#142F42" font-weight="700">从原题要求到任务记录</text>
+  <rect x="29" y="122" width="203" height="182" rx="12" fill="#142F42" stroke="none" stroke-width="1.5"/>
+  <text x="130" y="177" text-anchor="middle" font-size="25" fill="#FFFFFF" font-weight="700">原题要求</text>
+  <path d="M79 198H181" stroke="#7195A3" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="130" y="233" text-anchor="middle" font-size="20" fill="#FFFFFF">逐条标出动作</text>
+  <text x="130" y="265" text-anchor="middle" font-size="20" fill="#FFFFFF">记下原文位置</text>
+  <rect x="768" y="122" width="203" height="182" rx="12" fill="#006F66" stroke="none" stroke-width="1.5"/>
+  <text x="869" y="177" text-anchor="middle" font-size="25" fill="#FFFFFF" font-weight="700">任务记录</text>
+  <path d="M818 198H920" stroke="#81BDB5" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="869" y="233" text-anchor="middle" font-size="20" fill="#FFFFFF">指定负责人</text>
+  <text x="869" y="265" text-anchor="middle" font-size="20" fill="#FFFFFF">按依赖排顺序</text>
+  <path d="M232 213H272M272 213V117Q272 108 281 108H308M272 213V309Q272 318 281 318H308M272 213H308" stroke="#405C6B" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M692 108H719Q728 108 728 117V309Q728 318 719 318H692M692 213H760" stroke="#006F66" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M752 207l8 6 -8 6" stroke="#006F66" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M300 102l8 6 -8 6" stroke="#405C6B" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="317" y="68" width="375" height="80" rx="12" fill="#FFFFFF" stroke="#BBCECF" stroke-width="1.5"/>
+  <text x="342" y="116" text-anchor="start" font-size="22" fill="#006F66" font-weight="700">需要什么</text>
+  <path d="M450 93v30" stroke="#BBCECF" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="470" y="115" text-anchor="start" font-size="19" fill="#142F42">数据、假设和上游结果</text>
+  <path d="M300 207l8 6 -8 6" stroke="#405C6B" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="317" y="173" width="375" height="80" rx="12" fill="#FFFFFF" stroke="#BBCECF" stroke-width="1.5"/>
+  <text x="342" y="221" text-anchor="start" font-size="22" fill="#006F66" font-weight="700">交付什么</text>
+  <path d="M450 198v30" stroke="#BBCECF" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="470" y="220" text-anchor="start" font-size="19" fill="#142F42">输出内容和论文位置</text>
+  <path d="M300 312l8 6 -8 6" stroke="#405C6B" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="317" y="278" width="375" height="80" rx="12" fill="#FFFFFF" stroke="#BBCECF" stroke-width="1.5"/>
+  <text x="342" y="326" text-anchor="start" font-size="22" fill="#006F66" font-weight="700">怎样验收</text>
+  <path d="M450 303v30" stroke="#BBCECF" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="470" y="325" text-anchor="start" font-size="19" fill="#142F42">判断标准和验证证据</text>
+</svg>
